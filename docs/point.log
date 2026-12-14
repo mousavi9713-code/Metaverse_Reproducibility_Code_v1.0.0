@@ -1,0 +1,213 @@
+
+Attaching package: ‘cSEM’
+
+The following object is masked from ‘package:stats’:
+
+    predict
+
+The following object is masked from ‘package:grDevices’:
+
+    savePlot
+
+R version 4.5.0 (2025-04-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Debian GNU/Linux 13 (trixie)
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Asia/Tehran
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] cSEM_0.7.1
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.0    magrittr_2.0.3    cli_3.6.4         crayon_1.5.3     
+[5] lifecycle_1.0.4   matrixStats_1.5.0 rlang_1.1.5      
+$.data
+NULL
+
+$.model
+NULL
+
+$.approach_2ndorder
+c("2stage", "mixed")
+
+$.approach_cor_robust
+c("none", "mcd", "spearman")
+
+$.approach_nl
+c("sequential", "replace")
+
+$.approach_paths
+c("OLS", "2SLS")
+
+$.approach_weights
+c("PLS-PM", "SUMCORR", "MAXVAR", "SSQCORR", "MINVAR", "GENVAR", 
+    "GSCA", "PCA", "unit", "bartlett", "regression")
+
+$.conv_criterion
+c("diff_absolute", "diff_squared", "diff_relative")
+
+$.disattenuate
+[1] TRUE
+
+$.dominant_indicators
+NULL
+
+$.estimate_structural
+[1] TRUE
+
+$.id
+NULL
+
+$.instruments
+NULL
+
+$.iter_max
+[1] 100
+
+$.normality
+[1] FALSE
+
+$.PLS_approach_cf
+c("dist_squared_euclid", "dist_euclid_weighted", "fisher_transformed", 
+    "mean_arithmetic", "mean_geometric", "mean_harmonic", "geo_of_harmonic")
+
+$.PLS_ignore_structural_model
+[1] FALSE
+
+$.PLS_modes
+NULL
+
+$.PLS_weight_scheme_inner
+c("path", "centroid", "factorial")
+
+$.reliabilities
+NULL
+
+$.starting_values
+NULL
+
+$.resample_method
+c("none", "bootstrap", "jackknife")
+
+$.resample_method2
+c("none", "bootstrap", "jackknife")
+
+$.R
+[1] 499
+
+$.R2
+[1] 199
+
+$.handle_inadmissibles
+c("drop", "ignore", "replace")
+
+$.user_funs
+NULL
+
+$.eval_plan
+c("sequential", "multicore", "multisession")
+
+$.seed
+NULL
+
+$.sign_change_option
+c("none", "individual", "individual_reestimate", "construct_reestimate")
+
+$.tolerance
+[1] 1.0000000000000001e-05
+
+25item SE ~ PIIT
+PEU ~ PIIT + SE
+PU ~ PIIT + SE + PCR + PEU
+PE ~ PEU
+BI ~ PIIT + PCR + PEU + PU + PE
+PIIT =~ PIIT1 + PIIT2 + PIIT3 + PIIT4
+PCR =~ PCR1 + PCR2 + PCR3 + PCR4
+SE =~ SE1 + SE2 + SE3
+PEU =~ PEU1 + PEU2 + PEU3 + PEU4
+PU =~ PU1 + PU2 + PU3
+PE =~ PE1 + PE2 + PE3 + PE4
+BI =~ BI1 + BI2 + BI3 
+$Modes
+   PIIT     PCR      SE     PEU      PU      PE      BI 
+"modeA" "modeA" "modeA" "modeA" "modeA" "modeA" "modeA" 
+
+$Number_iterations
+[1] 8
+
+$Convergence_status
+[1] TRUE
+
+PIIT  PCR   SE  PEU   PU   PE   BI 
+   1    1    1    1    1    1    1 
+               PIIT                 PCR                  SE                 PEU 
+1.00000000000000000 0.99999999999999989 1.00000000000000000 1.00000000000000022 
+                 PU                  PE                  BI 
+1.00000000000000000 0.99999999999999989 0.99999999999999989 
+reduced17 PEU ~ SE
+PU ~ SE + PEU
+PE ~ PEU
+BI ~ PEU + PU + PE
+SE =~ SE1 + SE2 + SE3
+PEU =~ PEU1 + PEU2 + PEU3 + PEU4
+PU =~ PU1 + PU2 + PU3
+PE =~ PE1 + PE2 + PE3 + PE4
+BI =~ BI1 + BI2 + BI3 
+$Modes
+     SE     PEU      PU      PE      BI 
+"modeA" "modeA" "modeA" "modeA" "modeA" 
+
+$Number_iterations
+[1] 6
+
+$Convergence_status
+[1] TRUE
+
+ SE PEU  PU  PE  BI 
+  1   1   1   1   1 
+                 SE                 PEU                  PU                  PE 
+1.00000000000000000 0.99999999999999989 0.99999999999999978 1.00000000000000000 
+                 BI 
+1.00000000000000000 
+R version 4.5.0 (2025-04-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Debian GNU/Linux 13 (trixie)
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Asia/Tehran
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] cSEM_0.7.1
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.5.0    magrittr_2.0.3    cli_3.6.4         tools_4.5.0      
+ [5] glue_1.8.0        lavaan_0.6-19     crayon_1.5.3      vctrs_0.6.5      
+ [9] mnormt_2.1.1      pbivnorm_0.6.0    lifecycle_1.0.4   stats4_4.5.0     
+[13] matrixStats_1.5.0 rlang_1.1.5       purrr_1.0.4       quadprog_1.5-8   

@@ -1,0 +1,70 @@
+
+Attaching package: ‘cSEM’
+
+The following object is masked from ‘package:stats’:
+
+    predict
+
+The following object is masked from ‘package:grDevices’:
+
+    savePlot
+
+[1] "Mersenne-Twister" "Inversion"        "Rejection"       
+Seed 20261214; paired case draws; 5000 attempts per model
+                user               system              elapsed 
+31.36899999999999622  0.44400000000000001  8.23300000000000054 
+[1] "25item"
+
+   7    8    9   10   11   12   13   14   15   16   18 <NA> 
+  71 2035 2115  557  149   44   20    4    1    2    2    0 
+
+TRUE 
+5000 
+
+     
+5000 
+
+     
+5000 
+                user               system              elapsed 
+21.56399999999999650  0.60100000000000009  5.96000000000000085 
+[1] "reduced17"
+
+   6    7    8    9 <NA> 
+ 541 3982  473    4    0 
+
+TRUE 
+5000 
+
+     
+5000 
+
+     
+5000 
+R version 4.5.0 (2025-04-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Debian GNU/Linux 13 (trixie)
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Asia/Tehran
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] cSEM_0.7.1
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.5.0    magrittr_2.0.3    cli_3.6.4         parallel_4.5.0   
+ [5] glue_1.8.0        crayon_1.5.3      vctrs_0.6.5       lifecycle_1.0.4  
+ [9] matrixStats_1.5.0 rlang_1.1.5       purrr_1.0.4      
