@@ -1,0 +1,19 @@
+diagnostic,value,interpretation
+Harman first PCA eigenvalue / p,46.03557965787333,first component %; not proof of no common method bias
+approximate overall SRMR,0.1046840731619966,"custom approximation, not package-validated fit"
+observed-score full-collinearity VIF PIIT,1.922805318268176,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF PIIT,3.278231744314494,"PLS composite scores, different definition"
+observed-score full-collinearity VIF PCR,1.2148337542258854,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF PCR,1.4325199385068177,"PLS composite scores, different definition"
+observed-score full-collinearity VIF SE,2.0097423909317986,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF SE,2.160163983179357,"PLS composite scores, different definition"
+observed-score full-collinearity VIF PEU,1.8086842198459125,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF PEU,2.010543158442981,"PLS composite scores, different definition"
+observed-score full-collinearity VIF PU,2.5762980011982815,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF PU,2.323007806769472,"PLS composite scores, different definition"
+observed-score full-collinearity VIF PE,3.277861572486174,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF PE,3.39433282334847,"PLS composite scores, different definition"
+observed-score full-collinearity VIF BI,3.078145517293246,arithmetic-mean construct scores
+PLS-composite full-collinearity VIF BI,3.391384231893667,"PLS composite scores, different definition"
+approximate paramedical SRMR,0.11370383182005293,custom approximation
+approximate medical SRMR,0.1500643234614405,custom approximation

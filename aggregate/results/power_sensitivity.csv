@@ -1,0 +1,5 @@
+analysis,alpha_scenario,n,power_target,minimum_f2,minimum_partial_r2,power_for_f2_0_02,required_n_for_f2_0_02,minimum_delta_fisher_z,correlation_if_reference_r0,power_for_delta_z_0_20
+"single incremental predictor, five covariates total",two-sided 0.05,185,0.8,0.042886,0.041123,0.48141,395,,,
+illustrative independent-group Fisher-z comparison,two-sided 0.05,87 vs 98,0.8,,,,,0.419593,0.396588,0.266614
+"single incremental predictor, five covariates total",Bonferroni illustration 0.05/13,185,0.8,0.077082,0.071566,0.161248,701,,,
+illustrative independent-group Fisher-z comparison,Bonferroni illustration 0.05/13,87 vs 98,0.8,,,,,0.558962,0.507207,0.059969
