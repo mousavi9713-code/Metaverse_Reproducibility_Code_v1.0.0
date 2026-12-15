@@ -27,9 +27,10 @@ F2="Medicine"
 def project(frame,blocks,fit,common_mean,common_sd):
     return pooled_project(frame,blocks,fit,common_mean,common_sd)
 
-def run(df,B=5000,BB=5000,seed=20261029,out=Path("output")):
+def run(df,B=5000,BB=5000,seed=20261029,out=Path("output"),model="25item"):
     out.mkdir(parents=True,exist_ok=True)
-    blocks=FULL_BLOCKS;paths=PATHS
+    blocks=dict(FULL_BLOCKS);paths=PATHS
+    if model=="26item": blocks["PU"]=blocks["PU"]+["PU4"]
     faculty=df.Faculty_EN.to_numpy()
     ix1=np.flatnonzero(faculty==F1);ix2=np.flatnonzero(faculty==F2)
     if len(ix1)!=87 or len(ix2)!=98:raise ValueError("Faculty counts mismatch")
@@ -47,21 +48,22 @@ def run(df,B=5000,BB=5000,seed=20261029,out=Path("output")):
         v2=project(C,blocks,wb,pooledmean,pooledsd)
         mdelta=np.array([np.mean(v1[k])-np.mean(v2[k]) for k in blocks])
         lvar=np.array([np.log(np.var(v1[k],ddof=1)/np.var(v2[k],ddof=1)) for k in blocks])
-        return corrs,mdelta,lvar
-    obcorr,obmean,obvar=fit_pair(ix1,ix2)
+        return corrs,mdelta,lvar,[np.var(v1[k],ddof=1)-np.var(v2[k],ddof=1) for k in blocks]
+    obcorr,obmean,obvar,obdiffvar=fit_pair(ix1,ix2)
     first=pls_mode_a(df.iloc[ix1],blocks,paths)
     second=pls_mode_a(df.iloc[ix2],blocks,paths)
     obdiff=np.array([first["coefficients"][path]-second["coefficients"][path] for path in paths])
     rng=np.random.default_rng(seed)
     cperm=np.full((B,len(blocks)),np.nan)
     mperm=np.full_like(cperm,np.nan)
+    dperm=np.full_like(cperm,np.nan)
     vperm=np.full_like(cperm,np.nan)
     pathperm=np.full((B,len(paths)),np.nan)
     for z in range(B):
         inds=rng.permutation(len(df));a,b=inds[:len(ix1)],inds[len(ix1):]
         try:
-            cor,mu,var=fit_pair(a,b)
-            cperm[z]=cor; mperm[z]=mu; vperm[z]=var
+            cor,mu,var,dv=fit_pair(a,b)
+            cperm[z]=cor; mperm[z]=mu; vperm[z]=var; dperm[z]=dv
             f=pls_mode_a(df.iloc[a],blocks,paths)
             s=pls_mode_a(df.iloc[b],blocks,paths)
             pathperm[z]=[f["coefficients"][x]-s["coefficients"][x] for x in paths]
@@ -81,8 +83,12 @@ def run(df,B=5000,BB=5000,seed=20261029,out=Path("output")):
                     "group_mean_difference_in_custom_score":obmean[j],
                     "permutation_p_mean":pmean,
                     "log_group_variance_ratio":obvar[j],"permutation_p_variance":pvar,
+                    "variance_difference":obdiffvar[j],
+                    "variance_diff_lo":np.nanquantile(dperm[:,j],.025),
+                    "variance_diff_hi":np.nanquantile(dperm[:,j],.975),
+                    "mean_diff_lo":np.quantile(m,.025),"mean_diff_hi":np.quantile(m,.975),
                     "valid_permutations":len(z)})
-    pd.DataFrame(mic).to_csv(out/"MICOM_25item_reconstructed.csv",index=False)
+    pd.DataFrame(mic).to_csv(out/f"MICOM_{model}_reconstructed.csv",index=False)
     mg=[]
     for j,(a,b) in enumerate(paths):
         perm=pathperm[:,j];perm=perm[np.isfinite(perm)]
@@ -93,7 +99,7 @@ def run(df,B=5000,BB=5000,seed=20261029,out=Path("output")):
                    "valid_permutations":len(perm)})
     mg=pd.DataFrame(mg)
     mg["holm_p_13_path_comparisons"]=holm(mg.perm_p_two_sided)
-    mg.to_csv(out/"MGA_25item_reconstructed.csv",index=False)
+    mg.to_csv(out/f"MGA_{model}_reconstructed.csv",index=False)
     # Separate nonparametric within-faculty bootstrap for group path estimates.
     rng=np.random.default_rng(seed+101)
     bgr=np.full((BB,2,len(paths)),np.nan)
@@ -113,9 +119,10 @@ def run(df,B=5000,BB=5000,seed=20261029,out=Path("output")):
             arr=bgr[:,i,j];arr=arr[np.isfinite(arr)]
             row.update({f"{key}_ci_low":np.quantile(arr,.025),
                         f"{key}_ci_high":np.quantile(arr,.975),
-                        f"{key}_valid_boot":len(arr)})
+                        f"{key}_valid_boot":len(arr),
+                        f"{key}_p_sign":min(1,2*(min(sum(arr<=0),sum(arr>=0))+1)/(len(arr)+1))})
         gro.append(row)
-    pd.DataFrame(gro).to_csv(out/"MGA_25item_subgroup_bootstrap.csv",index=False)
+    pd.DataFrame(gro).to_csv(out/f"MGA_{model}_subgroup_bootstrap.csv",index=False)
     print("MICOM\n",pd.DataFrame(mic)[["construct","composition_corr","permutation_left_5pct","composition_invariant"]].to_string(index=False))
     print("MGA\n",mg.to_string(index=False))
     return mic,mg
@@ -127,8 +134,9 @@ def main():
     p.add_argument("--permutations",type=int,default=5000)
     p.add_argument("--bootstrap",type=int,default=5000)
     p.add_argument("--seed",type=int,default=20261029)
+    p.add_argument("--model",choices=["25item","26item"],default="25item")
     a=p.parse_args()
     df=pd.read_csv(a.input)
-    run(df,a.permutations,a.bootstrap,a.seed,a.out)
+    run(df,a.permutations,a.bootstrap,a.seed,a.out,a.model)
 
 if __name__=="__main__":main()

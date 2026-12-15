@@ -1,92 +1,84 @@
-# Metaverse acceptance study — reproducibility code package
-**Version:** 1.0.0 (independent reconstruction; prepared 2026-10-29)
-**Study:** Behavioral Intention to Use Metaverse-Based Learning Among Medical and Paramedical Students in Iran: A Cross-Sectional Study
-**Primary dataset:** 185 participants, 25-item primary PLS model (PU4 excluded after collection).
-**Secondary datasets:** same 185 respondents, complete administered 26-item model, post-hoc 17-item model excluding PIIT/PCR.
+# Metaverse-based learning in medical and paramedical education
 
-## What this release actually is
-A code-only, versioned reconstruction of the statistical analyses described in the revision. Existing independent reconstruction scripts were gathered together and new source files were written to address gaps in structural bootstrap, MICOM, PLS-MGA, common-method diagnostics, indirect effects, and figures. **This package is NOT evidence that the original historical scripts have been retrieved**, nor that a separate established PLS-SEM program such as SmartPLS/cSEM has reproduced the findings.
+**Reproducibility package 2.0.0** for *Behavioral Intention to Use Metaverse-Based Learning Among Medical and Paramedical Students at Mashhad University of Medical Sciences, Iran: A Cross-Sectional Study*. The study uses 185 observations from one institution. Python is the primary workflow. R provides a post hoc software check of the conventional PLS-PM estimator on the same sample.
 
-The default 5,000 bootstrap samples, 5,000 MICOM/MGA permutations, and 10×10 repeated cross-validation reproduce methods at the specified counts. Individual interval endpoints and p-values can differ from those in the originally submitted tables because the original seeds and implementation details are unavailable. Compare outputs and update the manuscript; never assume exact equivalence.
+## Start with the aggregate evidence
 
-### Coverage and files
+No participant data are distributed. Use Bash in the repository root, Python 3.12.16 and an isolated environment. The public checks require no R installation. They recompute differences, Holm adjustments, table panels and agreement decisions from aggregate estimates. They cannot refit the models.
 
-| Manuscript output | Source file(s) | Scope |
-|---|---|---|
-| Original response and scored-data provenance; S7 | `metaverse_initial_audit.py`, `audit_PCR_items.py` | Exact raw survey scoring audit, PIIT3 and PCR1/2 reversals |
-| Table 1 / Table 2 | `metaverse_descriptives_and_figures.py` | Faculty counts, observed-score summaries, Welch tests, Hedges g, Holm adjustment |
-| Table 3, Table 4 | `metaverse_full_structural_reanalysis.py` | 25-item PLS path weighting, measurement indices, 5,000 bootstrap, 13 path p-values and Holm |
-| Table 5 (R², effects) | `metaverse_full_structural_reanalysis.py` | R², adjusted R², indirect/total, specific PEU→PE→BI, 5,000 bootstrap |
-| Figure 4 IPMA | `metaverse_full_structural_reanalysis.py`, `metaverse_figures_from_results.py` | Total effects and observed mean performance; exploratory for PIIT/PCR |
-| Table S2 | `metaverse_common_method_fit.py` | Harman's first component, observed-mean VIF, PLS-score VIF, approximate SRMR |
-| Table S3 | `metaverse_faculty_micom_mga.py` | Faculty-specific paths, MICOM permutation, 13-path permutation MGA, group bootstrap |
-| Table 5 Panel C / Table S4 | `Comment4_fold_safe_PLS_predict.py` | Leakage-controlled 10×10 CV; fold-mean/LM baselines, Q²CV, paired sign-flip tests |
-| Table S5 | `metaverse_full_structural_reanalysis.py`, `metaverse_PU4_predictive_comparison.py` | 25-item versus administered 26-item model and prediction |
-| Table S6 | `PLS_PIIT_PCR_sensitivity_reproducible.py`, `metaverse_full_structural_reanalysis.py` | Exploratory reduced five-construct 17-item PLS; 2,000 bootstrap in dedicated script |
-| Table S7 | `audit_PCR_items.py` | 740 PCR item-value cross-checks from raw exports |
-| Table S8 | `Sampling_faculty_calibration_PLS_reproducible.py` | Faculty calibration 25-/17-item model, stratified bootstrap 2,000 |
-| Table S9 | `Comment5_power_sensitivity_reproducible.py` | Approximate noncentral-F and Fisher-z retrospective sensitivity |
-| Figures 1–6 | `metaverse_descriptives_and_figures.py`, `metaverse_figures_from_results.py` | Independently regenerated chart images; check legends and design before use |
-
-### Requirements
-Python 3.13.5 with pinned requirements in `requirements.txt`. Versions below are those observed in the verification environment, not a guarantee that all other systems produce bit-identical floating-point results.
-
-### Privacy and data
-The archive intentionally **does not include any student-level, raw survey, demographic, or scored CSV files**.
-To run it, use a private local folder that contains:
-- `Metaverse_25Item_Primary_Scored_Data.csv` (required)
-- `Metaverse_Cleaned_Scored_Data.csv` (required for full raw provenance audit)
-- `MedicalMetaverse.csv` and `Paramedical Metaverse.csv` (required for item-by-item raw response audit)
-
-The CSV columns include `Faculty_EN`, item identifiers PU1–PU4, PEU1–PEU4, SE1–SE3, PE1–PE4, PCR1–PCR4, PIIT1–PIIT4, BI1–BI3, and original study identifiers.
-
-**Reference file hashes (SHA256) for local provenance verification:**
-- `Metaverse_25Item_Primary_Scored_Data.csv`: `8541d94d512b02f07641a9b04dc36859bbae4a27125c3ada4ab6bdb53b9e33ac`
-- `Metaverse_Cleaned_Scored_Data.csv`: `b1f3ce44e490b489cdcba308b2fdfe10e6ad6457ea568f6c1bc969078c9565ad`
-- `MedicalMetaverse.csv`: `73018fdf7b7dd4ea63f005058ec0de1d3e8d0930599d4cf37da583683f34e879`
-- `Paramedical Metaverse.csv`: `c58778f600c3191e42afe1625a3d366752554dfea3e4d0a25fd1c99139337b37`
-
-
-### Reproduce
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
-python test_numerical_regression.py --input PRIVATE_DATA/Metaverse_25Item_Primary_Scored_Data.csv
-python run_all.py --data-dir PRIVATE_DATA --output results --mode quick
-python run_all.py --data-dir PRIVATE_DATA --output results --mode full
+export MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python verify_release.py
+python build_tables.py --out outputs/tables
+mkdir -p outputs/figure
+cp aggregate/validation/*Comparison.csv outputs/figure/
+(cd outputs/figure && python ../../validation/figure_s2.py)
 ```
-`--mode quick` is **only a computational smoke test** (35 bootstrap draws; 25 permutations; 1×10 CV), not manuscript inference. `--mode full` uses 5,000 bootstrap draws / 5,000 permutations / 10×10 CV; weighted bootstrap uses 2,000 resamples, matching the revised sensitivity analysis. The fixed random seed is 20261029 for newly reconstructed scripts; reduced standalone script originally used 20261028.
 
-The full routine saves tables/plots into the user-selected `results` folder; no network calls and no repository publication occurs automatically.
+Open [Table S12](generated/Table_S12.html) locally. Its CSV panels and [Table 4](generated/Table4.csv) retain numerical precision. [Figure S2](generated/Figure_S2.pdf) shows the identity line. Absolute differences were at most 7.77e−16 for the 25-item model and 1.34e−11 for the 17-item model. All 20 Holm classifications agreed, with six of 13 and seven of seven below 0.05, respectively. See [interpretation and limits](docs/validation_scope.md) for the primary PU → BI interval discrepancy and the group reconstruction.
 
-### Important methodological distinctions
-- The reversed indicators were `PIIT3`, `PCR1`, and `PCR2`. PCR3 and PCR4 were direct-scored. Absence of mismatches does not establish the construct's validity.
-- PU4 was administered to students but excluded **post hoc** from primary analysis due to tourism-domain wording. The full 26-item model is a sensitivity specification.
-- The 17-item model excluding PIIT/PCR was specified **post hoc** and is not confirmatory evidence.
-- The 13 primary paths are explicitly output with both empirical unadjusted and 13-family Holm-adjusted p-values. Decisions should be revised to match the chosen multiplicity policy.
-- Bootstrapped sign-tail p-values are empirically approximated; their granularity is limited by resample count and they need not equal a t-based p-value.
-- MICOM uses custom group-specific composition weights and re-estimation in each permutation; it is not independently cross-checked with standard PLS software.
-- The Q²CV values are repeated cross-validation scores against **training-fold means**; do NOT re-label them as numerically verified commercial `Q²predict`. Predictor standardization, weight fitting and indicator loadings occur within each training fold.
-- **S2 VIF values are based on observed construct means.** PLS latent-composite VIF values are different and are separately output. Harman's PCA ≈ 46.036%; approximate SRMR ≈ 0.105.
-- Heterogeneous faculties and small programs must not be given causal interpretation; tests may not establish invariance.
-- Faculty weights are population-to-sample *calibration weights*, not individual inclusion-probability weights.
-- The power calculations use linear-regression/Fisher-z approximations and are not prospective or exact PLS-MGA power estimates.
-- Figures are **new renderings**, not guaranteed exact source-figure replications.
+## Data governance and input contract
 
-### Before claiming full reproducibility in an editor response
-1. Run the full pipeline on the actual locked dataset, review all generated tables, and reconcile every final manuscript statistic with output or document deviations.
-2. Validate the core PLS/MICOM/PLSpredict results with an independently established package if such equivalence is claimed. **This cross-check remains outstanding.**
-3. Archive the complete code in a recognised DOI-assigning repository (for example Zenodo) with the chosen final license, a release version, README, requirements, and code hashes.
-4. Replace the DOI placeholder in the manuscript's `Code availability` and the point-by-point response **only after the host provides the actual DOI**.
-5. Leave participant-level data out of a public code-only release unless ethics and consent explicitly permit disclosure.
+Participant-level data are withheld because a single institution and small educational groups create a risk of re-identification. Requests for the de-identified analytical dataset should be sent to Khalil Kimiafar (Khalil.kimiafar@gmail.com) with a research purpose and data-protection plan. Access is subject to institutional ethics requirements and confidentiality safeguards (IR.MUMS.FHMPM.REC.1405.101). No access is guaranteed. Store authorized inputs, temporary files, logs, model objects and subgroup plots outside the repository. No synthetic results are used.
 
-### Scope of checks already carried out
-- 185 total, faculty counts 98 and 87.
-- Rebuilt primary model BI R² = 0.700636818; complete 26-item R² = 0.697508100; reduced 17-item BI R² = 0.629549835.
-- PIIT→BI = 0.419378, PE→BI = 0.387747; reduced-model PE→BI = 0.558545.
-- MICOM original group-specific composition correlations: PIIT ≈ 0.942; PCR ≈ 0.761; SE ≈ 0.997; PEU ≈ 0.992; PU ≈ 1.000; PE ≈ 0.998; BI ≈ 1.000.
-- Harman first PCA share ≈ 46.036%, observed-mean VIFs and approximate SRMR reproduce the values in S2.
-- Quick smoke execution of new full-structural, MICOM/MGA, descriptive, 26-item CV and diagnostics scripts succeeded.
-- **5,000-iteration full pipeline, independent third-party package equivalence and code DOI deposit are NOT claimed completed by this package.**
+| Private file | Required content |
+|---|---|
+| Metaverse_25Item_Primary_Scored_Data.csv | Original analytical order. Unique local ID, Faculty_EN (Medicine 98, Paramedical sciences 87), Study_Category_EN, Gender_EN, Degree_EN, Entry_Year_Clean and Entry_Semester_EN. All 26 scored items including PU4 must be present. Retain the supplied score summaries for the raw audit. |
+| scored_items_only.csv | Validation order. Exactly 185 rows. Columns in order PIIT1–4, PCR1–4, SE1–3, PEU1–4, PU1–3, PE1–4, BI1–3. No extra columns. |
+| MedicalMetaverse.csv, Paramedical Metaverse.csv, Metaverse_Cleaned_Scored_Data.csv | Optional original Persian exports and complete scored data for provenance checks. Preserve native headers and ordering. |
 
-### License and authorship
-A research group should select its authorized copyright/license terms before public repository release. The code is provided here as a reproduction aid; no assertion of transfer of ownership to another party is made.
+The scored files contain the same multiset of 25-item responses in different row orders. Keep both original orders for exact seed-based replication. Do not reverse-score scored inputs. The raw audit separately checks PIIT3 and PCR1/2. Neither imputation nor participant removal is part of the validation.
+
+## Restricted execution
+
+Use new directories outside the working tree. Only run this section with authorized data. The commands below assume a sibling directory named private_data. Omit --skip-raw-audit when all raw files are available. Quick mode is a routing check with 35 pooled and subgroup draws, 25 permutations, 25 calibrated draws and one 10-fold repetition. Never use quick results for publication.
+
+```bash
+D=../private_data
+python run_all.py --data-dir "$D" --output ../smoke --mode quick --skip-raw-audit
+python run_all.py --data-dir "$D" --output ../estimates --mode full --skip-raw-audit
+python test_fold_isolation.py "$D/Metaverse_25Item_Primary_Scored_Data.csv"
+python trace_subgroup.py "$D/Metaverse_25Item_Primary_Scored_Data.csv"
+```
+
+For R use R 4.5.0 with cSEM 0.7.1. Install cSEM and its dependencies from CRAN with a writable R library. If the current version differs, install the 0.7.1 source from the CRAN archive after the dependencies. Only run the archive command when required. For exact restoration compare [recursive dependencies](docs/R_dependencies.csv), [installed packages](docs/packages.csv), [session and function arguments](docs/point.log) and [Python environment](docs/python-lock.txt). The recorded environment was Debian 13, x86-64, BLAS/LAPACK 3.12. R package build versions can differ from the runtime. Numerical libraries may change the last digits. The archive checksum for cSEM_0.7.1.tar.gz is cb1faae049a7601b2f9ef3b360085dd53fe60c304b885edf55eb7448d5577733 (SHA-256).
+
+```r
+install.packages("cSEM", repos="https://cloud.r-project.org")
+if (packageVersion("cSEM") != "0.7.1") {
+  install.packages("https://cran.r-project.org/src/contrib/Archive/cSEM/cSEM_0.7.1.tar.gz", repos=NULL, type="source")
+}
+stopifnot(packageVersion("cSEM") == "0.7.1")
+```
+
+```bash
+bash validate.sh "$D" ../csem_run
+python compare_runs.py ../estimates ../csem_run ../paired_results
+```
+
+The wrapper uses the root Python estimator for the diagnostic trace and copies the restricted validation file to the private run folder. R point estimates precede comparison and bootstrap. Diagnostics then check OLS, loadings and R² from exported weights and reconstruct bootstrap results. Complete RDS fits contain data and construct scores. Do not publish these objects. The last command builds tables from the new fits, retaining the archived S3 source for comparison. Numerical regression tests target these exact study inputs.
+
+## Analysis map and random streams
+
+| Output | Implementation and settings |
+|---|---|
+| Tables 1–2 and S1, S7, S11 | metaverse_initial_audit.py and audit_PCR_items.py check coding. metaverse_descriptives_and_figures.py computes descriptive summaries, Welch tests, Hedges g and Holm. revision_tables.py counts categories and computes within-faculty Kruskal–Wallis tests. Questionnaire wording and editorial material are outside the code. |
+| Tables 3–5, S2, S5–6 | metaverse_full_structural_reanalysis.py fits 25, 26 and 17 items with 5,000 participant draws each (20261029), BI direct, indirect, specific PEU → PE → BI and total effects, R², reliability, AVE and HTMT. Structural f² uses fixed scores. revision_tables.py adds cross-loadings, item diagnostics, Fornell–Larcker and inner VIF. metaverse_common_method_fit.py adds PCA, VIF and approximate SRMR. |
+| Tables S5, S6, S8, S10 | fast_boot.py fits 25/17 and their calibrated versions (20261029), 24/16 excluding PE4 (20261212). extra_boot.py produces 25/26 loading intervals and paths (20261029). All use 5,000 draws each. Parallel batches iterate to a common tolerance. Tiny differences from individual stopping are expected. Faculty draws are stratified with weights proportional to 2191/98 and 913/87. |
+| Tables S3 and S5 | metaverse_faculty_micom_mga.py runs 5,000 size-preserving permutations per specification (20261029) and a separate 5,000 bootstrap attempts per faculty (20261130). Archived values and current estimates are labelled separately. See docs/validation_scope.md. |
+| Table 5, S4–5 | Comment4_fold_safe_PLS_predict.py and metaverse_PU4_predictive_comparison.py use 10 × 10 repeated folds (20261029). Standardization, weights, coefficients, loadings and benchmarks are trained within folds. The 20,000 paired sign-flips use 20261029 + target index + 10 × contrast index, zero-based in code order. |
+| S9 | Comment5_power_sensitivity_reproducible.py uses deterministic sensitivity calculations. |
+| Table S12 | validation/models.R, point.R, compare.py, bootstrap.R and build_tables.py. R Mersenne-Twister seed 20261214, inversion and rejection sampling. Reuse 5,000 participant index sets for both models. Python uses NumPy default_rng with seed 20261029. The comparison uses full precision. |
+| Figures | Descriptive script for 1, 5 and 6. metaverse_figures_from_results.py for 2, 3 and a reduced-map rendition. ipma.py produces the reduced Figure 4 and full exploratory map proposed as S1. validation/figure_s2.py produces S2. Figures are numerical reconstructions. Small-cell graphics remain restricted. |
+
+The full runner is authoritative for the revision. The original model module is retained byte-for-byte, including its legacy standalone defaults. Do not invoke that module directly for revision inference. Its standalone 2,000-draw scenario is superseded. The calibration module supplies weighted estimation functions. The full runner selects the 5,000-draw batch workflow. The public release contains no original workbook or individual predictions.
+
+## File conventions
+
+- aggregate/python holds model-specific bootstrap summaries and IPMA coordinates. aggregate/results contains scalar-model, diagnostic and prediction outputs. aggregate/tables contains measurement and sensitivity panels.
+- aggregate/validation holds all point comparisons and cSEM percentile summaries. aggregate/archived is historical evidence. aggregate/groups is the new reconstruction. Neither group directory represents cSEM output.
+- generated contains display figures and machine-readable tables. docs contains environment and run evidence. Run `sha256sum -c SHA256SUMS.txt` from the root of an unmodified release on Linux.
+- Consult CITATION.cff for citation metadata. This code estimates associations. No independent PLSpredict or empirical validation claim is made.

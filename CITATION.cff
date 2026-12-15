@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software version and the associated study when using this workflow."
+type: software
+title: "Metaverse-based learning among medical and paramedical students: reproducibility code"
+version: "2.0.0"
+authors:
+  - family-names: "Mousavi Baigi"
+    given-names: "Seyyedeh Fatemeh"
+  - family-names: "Sarbaz"
+    given-names: "Masoumeh"
+  - family-names: "Kimiafar"
+    given-names: "Khalil"
+repository-code: "https://github.com/mousavi9713-code/Metaverse_Reproducibility_Code_v1.0.0"

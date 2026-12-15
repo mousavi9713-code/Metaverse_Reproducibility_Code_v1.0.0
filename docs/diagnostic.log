@@ -1,0 +1,30 @@
+
+Attaching package: ‘cSEM’
+
+The following object is masked from ‘package:stats’:
+
+    predict
+
+The following object is masked from ‘package:grDevices’:
+
+    savePlot
+
+25item original iterations 8
+1 max L2 update 0.993426328303973 max L2 distance to normalized cSEM 0.07699513185950821 max loading difference to cSEM 0.03890717980614489
+2 max L2 update 0.0737732604679117 max L2 distance to normalized cSEM 0.003263929545363067 max loading difference to cSEM 0.0017462221317349758
+3 max L2 update 0.00316128041201511 max L2 distance to normalized cSEM 0.00012479881889976855 max loading difference to cSEM 5.5398789798766224e-05
+4 max L2 update 0.00011932874090886487 max L2 distance to normalized cSEM 6.174812661239924e-06 max loading difference to cSEM 2.3190201035028224e-06
+5 max L2 update 6.0046622427339756e-06 max L2 distance to normalized cSEM 1.7432738624665956e-07 max loading difference to cSEM 6.609087754849696e-08
+6 max L2 update 1.6992020046449033e-07 max L2 distance to normalized cSEM 5.00059113452075e-09 max loading difference to cSEM 1.994605702826391e-09
+7 max L2 update 4.858632685646213e-09 max L2 distance to normalized cSEM 2.2918784048707316e-10 max loading difference to cSEM 9.353823271496253e-11
+8 max L2 update 2.291878131225987e-10 max L2 distance to normalized cSEM 3.387999773988765e-16 max loading difference to cSEM 3.3306690738754696e-16
+final maximum loading difference vs supplied reference 0.0
+reduced17 original iterations 7
+1 max L2 update 0.15734927400551738 max L2 distance to normalized cSEM 0.0022724747581189743 max loading difference to cSEM 0.00033776412334562966
+2 max L2 update 0.0022500119291406573 max L2 distance to normalized cSEM 5.0435835723443507e-05 max loading difference to cSEM 9.152135236334402e-06
+3 max L2 update 4.85264682405079e-05 max L2 distance to normalized cSEM 1.9243048794214166e-06 max loading difference to cSEM 2.614505533182765e-07
+4 max L2 update 1.8726645183974149e-06 max L2 distance to normalized cSEM 5.359174530734895e-08 max loading difference to cSEM 1.1079144490722115e-08
+5 max L2 update 5.219978649858485e-08 max L2 distance to normalized cSEM 2.296423132010518e-09 max loading difference to cSEM 3.014000160561636e-10
+6 max L2 update 2.296423197966058e-09 max L2 distance to normalized cSEM 3.3306690738754696e-16 max loading difference to cSEM 5.551115123125783e-16
+7 max L2 update 6.493182550158339e-11 max L2 distance to normalized cSEM 6.493187881772898e-11 max loading difference to cSEM 1.342159716699598e-11
+final maximum loading difference vs supplied reference 0.0

@@ -40,7 +40,7 @@ def main():
     fig.savefig(output/"Figure3_predictive_comparison_recreated.png",dpi=300)
     plt.close(fig)
 
-    ipma=pd.read_csv(output/"25item_IPMA.csv")
+    ipma=pd.read_csv(output/"reduced17_IPMA.csv")
     meanperf=float(ipma.performance_0_100_observed_mean.mean())
     meanimp=float(ipma.total_importance.mean())
     fig,ax=plt.subplots(figsize=(8,6))
@@ -54,7 +54,7 @@ def main():
     ax.set_ylabel("Total association with BI (importance)")
     ax.legend(loc="best")
     fig.tight_layout()
-    fig.savefig(output/"Figure4_IPMA_recreated.png",dpi=300)
+    fig.savefig(output/"Figure4_reduced_IPMA_recreated.png",dpi=300)
     plt.close(fig)
 
 if __name__=="__main__":main()
